@@ -194,7 +194,7 @@ página é uma simulação local em JavaScript.
 
 ## Links
 
-- **Repositório Git:** _(preencher com o link do repositório do grupo)_
+- **Repositório Git:** <https://github.com/Jhowzxcv/jovi-smartlens>
 - **Deploy na Vercel:** _(preencher com o link gerado após o deploy)_
 
 ### Como publicar na Vercel
