@@ -1,6 +1,5 @@
 import IconeRecurso from './IconeRecurso'
 
-/** Card de um recurso da solução (filho de <Solucao />). */
 export default function CardRecurso({ icone, titulo, texto }) {
   return (
     <article className="card card--recurso">

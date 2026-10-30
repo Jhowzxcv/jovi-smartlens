@@ -1,5 +1,6 @@
 import { useState } from 'react'
 
+import BotaoAnimado from './BotaoAnimado'
 import CabecalhoSecao from './CabecalhoSecao'
 import Revelar from './Revelar'
 
@@ -10,10 +11,6 @@ const FORMULARIO_VAZIO = {
   mensagem: '',
 }
 
-/**
- * Secao "Contato": formulario com validacao no envio.
- * As mensagens sao entregues ao componente pai, que as guarda no localStorage.
- */
 export default function Contato({ mensagens, aoEnviar, aoLimpar }) {
   const [formulario, setFormulario] = useState(FORMULARIO_VAZIO)
   const [erros, setErros] = useState({})
@@ -129,9 +126,9 @@ export default function Contato({ mensagens, aoEnviar, aoLimpar }) {
             </div>
 
             <div className="formulario__envio">
-              <button className="botao botao--primario" type="submit">
+              <BotaoAnimado className="botao botao--primario" type="submit">
                 Enviar mensagem
-              </button>
+              </BotaoAnimado>
               {enviado && (
                 <p className="formulario__estado" role="status">
                   Mensagem enviada.
@@ -169,7 +166,6 @@ export default function Contato({ mensagens, aoEnviar, aoLimpar }) {
 
             <div className="canais__historico">
               <p className="rotulo">Suas mensagens ({mensagens.length})</p>
-
               {mensagens.length === 0 ? (
                 <p className="canais__vazio">Nada enviado ainda. O que você escrever aparece aqui.</p>
               ) : (
@@ -185,9 +181,13 @@ export default function Contato({ mensagens, aoEnviar, aoLimpar }) {
                       </li>
                     ))}
                   </ul>
-                  <button className="botao botao--vazado botao--pequeno" type="button" onClick={aoLimpar}>
+                  <BotaoAnimado
+                    className="botao botao--vazado botao--pequeno"
+                    type="button"
+                    onClick={aoLimpar}
+                  >
                     Apagar histórico
-                  </button>
+                  </BotaoAnimado>
                 </>
               )}
             </div>

@@ -1,6 +1,5 @@
 import Revelar from './Revelar'
 
-/** Cabecalho centralizado das secoes, no formato dos blocos da vivo. */
 export default function CabecalhoSecao({ rotulo, titulo, texto, tema = 'claro' }) {
   return (
     <Revelar elemento="header" className={`cabecalho-secao cabecalho-secao--${tema}`}>

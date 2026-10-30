@@ -1,10 +1,6 @@
-CHALLENGE FIAP 2026 - PARCERIA JOVI SMARTPHONE
-SPRINT 3 - WEB DEVELOPMENT
-PROJETO: JOVI SmartLens (Landing Page em React)
+JOVI SmartLens - Sprint 4 - LJP Solutions
 
-INTEGRANTES DO GRUPO:
-
-Joao Matheus Feliciano de Bueno - RM: 569850
-Pedro Viana - RM: 572971
-Lucas Kobayashi - RM: 569905
-Jhonathan Dourado - RM: 569568
+João Matheus Feliciano de Bueno - RM 569850
+Pedro Viana - RM 572971
+Lucas Kobayashi - RM 569905
+Jhonathan dos Santos Dourado - RM 569568

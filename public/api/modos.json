@@ -1,0 +1,32 @@
+[
+  {
+    "id": "macro",
+    "nome": "Super Macro",
+    "dica": "Aproxime o assunto: até 10 cm."
+  },
+  {
+    "id": "noturno",
+    "nome": "Noturno Pro",
+    "dica": "Experimente luz de 0 a 30 lux."
+  },
+  {
+    "id": "retrato",
+    "nome": "Retrato",
+    "dica": "Marque a presença de um rosto."
+  },
+  {
+    "id": "documento",
+    "nome": "Documento",
+    "dica": "Marque a presença de texto."
+  },
+  {
+    "id": "paisagem",
+    "nome": "Paisagem HDR",
+    "dica": "Distância de 300 cm ou mais e luz acima de 200 lux."
+  },
+  {
+    "id": "esportivo",
+    "nome": "Esportivo",
+    "dica": "Movimento a partir de 12 km/h."
+  }
+]

@@ -1,9 +1,6 @@
 import Revelar from './Revelar'
+import { MOLA_TOQUE } from '../animacoes'
 
-/**
- * Faixa de dois cards logo abaixo do carrossel, como a vivo faz com os
- * lançamentos: imagem grande, nome curto e um link de leitura.
- */
 export default function Destaques({ destaques }) {
   return (
     <section className="secao secao--clara">
@@ -15,6 +12,7 @@ export default function Destaques({ destaques }) {
             className="destaque"
             atraso={posicao * 90}
             style={{ '--cena-a': destaque.cores[0], '--cena-b': destaque.cores[1] }}
+            whileHover={{ y: -6, transition: MOLA_TOQUE }}
           >
             <div className="destaque__texto">
               <p className="rotulo">{destaque.nome}</p>
@@ -25,7 +23,11 @@ export default function Destaques({ destaques }) {
               </a>
             </div>
             <div className="destaque__arte" aria-hidden="true">
-              <span className="destaque__brilho" />
+              {destaque.foto ? (
+                <img src={destaque.foto} alt="" loading="lazy" decoding="async" />
+              ) : (
+                <span className="destaque__brilho" />
+              )}
             </div>
           </Revelar>
         ))}

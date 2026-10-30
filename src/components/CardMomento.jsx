@@ -1,11 +1,12 @@
-/** Um momento da história do Story Canvas (filho de <Historia />). */
-export default function CardMomento({ marcador, titulo, texto, cores }) {
+export default function CardMomento({ marcador, titulo, texto, cores, foto }) {
   return (
     <article
       className="momento"
       style={{ '--cena-a': cores[0], '--cena-b': cores[1] }}
     >
-      <div className="momento__arte" aria-hidden="true" />
+      <div className="momento__arte" aria-hidden="true">
+        {foto && <img src={foto} alt="" loading="lazy" decoding="async" />}
+      </div>
       <div className="momento__texto">
         <p className="rotulo">{marcador}</p>
         <h3 className="momento__titulo">{titulo}</h3>

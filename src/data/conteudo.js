@@ -1,6 +1,3 @@
-// Conteudo textual da pagina.
-// Fica separado dos componentes para que a estrutura pai -> filho receba tudo via props.
-
 export const SECOES = [
   { id: 'solucao', rotulo: 'A Solução' },
   { id: 'publico', rotulo: 'Público-Alvo' },
@@ -9,7 +6,6 @@ export const SECOES = [
   { id: 'contato', rotulo: 'Contato' },
 ]
 
-// Slides do carrossel de abertura, no formato dos banners da vivo.
 export const SLIDES = [
   {
     id: 'smartlens',
@@ -21,6 +17,7 @@ export const SLIDES = [
     cena: 'Objeto a 2,4 cm da lente',
     confianca: 96,
     cores: ['#1d3326', '#5f7a3f'],
+    foto: '/cenas/macro.webp',
     exif: '24 mm · f/1.8 · 1/200 · ISO 100',
   },
   {
@@ -33,6 +30,7 @@ export const SLIDES = [
     cena: 'Luz baixa, sem tripé',
     confianca: 91,
     cores: ['#141a33', '#3a3f7a'],
+    foto: '/cenas/noturno.webp',
     exif: '24 mm · f/1.6 · 1/6 · ISO 3200',
   },
   {
@@ -45,11 +43,11 @@ export const SLIDES = [
     cena: 'Rosto identificado no quadro',
     confianca: 94,
     cores: ['#2c1a20', '#8a5560'],
+    foto: '/cenas/retrato.webp',
     exif: '50 mm · f/1.8 · 1/160 · ISO 200',
   },
 ]
 
-// Destaques logo abaixo do carrossel, no formato dos cards duplos da vivo.
 export const DESTAQUES = [
   {
     id: 'sugestao',
@@ -57,6 +55,7 @@ export const DESTAQUES = [
     titulo: 'O modo aparece sozinho, no rodapé do visor',
     texto: 'Sem submenu, sem lista de modos, sem perder o assunto de vista.',
     cores: ['#101a3d', '#415fff'],
+    foto: '/destaques/sugestao.webp',
   },
   {
     id: 'zeiss',
@@ -64,10 +63,10 @@ export const DESTAQUES = [
     titulo: '200 MP com os ajustes por conta do sensor',
     texto: 'ISO, abertura e obturador definidos pela leitura da cena.',
     cores: ['#1b1f2b', '#5b6a86'],
+    foto: '/destaques/zeiss.webp',
   },
 ]
 
-// O caminho que o usuario percorre hoje para chegar em um modo especifico.
 export const CAMINHO_HOJE = [
   'Abrir câmera',
   'Mais',
@@ -101,15 +100,14 @@ export const RECURSOS = [
       'O card fica onde o polegar já está. Um toque aplica o modo, outro dispensa. Ele nunca cobre o assunto.',
   },
   {
-    id: 'memoria',
-    icone: 'memoria',
-    titulo: 'Aprende o seu jeito',
+    id: 'manual',
+    icone: 'manual',
+    titulo: 'Controle manual sempre à mão',
     texto:
-      'Os modos aceitos sobem no ranking e os recusados param de aparecer naquele tipo de cena.',
+      'Quem prefere ajustar ISO, foco e modo na mão pode ignorar a sugestão a qualquer momento — o SmartLens nunca obriga.',
   },
 ]
 
-// A historia do Story Canvas em tres momentos.
 export const MOMENTOS = [
   {
     id: 'inicio',
@@ -118,6 +116,7 @@ export const MOMENTOS = [
     texto:
       'Leo aproxima o celular da folha. O foco procura, borra, procura de novo. Ele abre "Mais" e desce a lista atrás do Macro. Quando acha, a folha está vazia.',
     cores: ['#2a2d33', '#565b66'],
+    foto: '/momentos/antes.webp',
   },
   {
     id: 'meio',
@@ -126,6 +125,7 @@ export const MOMENTOS = [
     texto:
       'Mesma trilha, agora com o JOVI X300 Ultra. A 2 cm da folha o SmartLens já leu a distância e ofereceu o Super Macro. Um toque, foco travado.',
     cores: ['#101a3d', '#415fff'],
+    foto: '/momentos/meio.webp',
   },
   {
     id: 'fim',
@@ -134,6 +134,7 @@ export const MOMENTOS = [
     texto:
       'Nitidez de ponta a ponta, cor ZEISS, nada para corrigir depois. A foto saiu igual à cena que ele viu — sem tirar o olho dela.',
     cores: ['#1d3326', '#5f7a3f'],
+    foto: '/momentos/fim.webp',
   },
 ]
 
@@ -161,7 +162,6 @@ export const PERSONAS = [
   },
 ]
 
-// Telas da interface em quatro cenarios de uso.
 export const TELAS = [
   {
     id: 'macro',
@@ -171,6 +171,7 @@ export const TELAS = [
     cenaCurta: 'Objeto a 2,4 cm da lente',
     exif: '24 mm · f/1.8 · 1/200 · ISO 100',
     cores: ['#1d3326', '#5f7a3f'],
+    foto: '/cenas/macro.webp',
   },
   {
     id: 'noturno',
@@ -180,6 +181,7 @@ export const TELAS = [
     cenaCurta: 'Luz baixa, sem tripé',
     exif: '24 mm · f/1.6 · 1/6 · ISO 3200',
     cores: ['#141a33', '#3a3f7a'],
+    foto: '/cenas/noturno.webp',
   },
   {
     id: 'documento',
@@ -189,6 +191,7 @@ export const TELAS = [
     cenaCurta: 'Texto e bordas retas',
     exif: '24 mm · f/2.2 · 1/120 · ISO 400',
     cores: ['#2e2a1b', '#8c7d4f'],
+    foto: '/cenas/documento.webp',
   },
   {
     id: 'retrato',
@@ -198,6 +201,7 @@ export const TELAS = [
     cenaCurta: 'Rosto identificado',
     exif: '50 mm · f/1.8 · 1/160 · ISO 200',
     cores: ['#2c1a20', '#8a5560'],
+    foto: '/cenas/retrato.webp',
   },
 ]
 
@@ -206,29 +210,28 @@ export const EQUIPE = [
     id: 'joao',
     nome: 'João Matheus Feliciano de Bueno',
     rm: '569850',
-    funcao: 'Front-end e componentização React',
+    funcao: 'Storytelling e conteúdo',
   },
   {
     id: 'pedro',
     nome: 'Pedro Viana',
     rm: '572971',
-    funcao: 'UX/UI e desenho da interface',
+    funcao: 'Front-end e interface',
   },
   {
     id: 'lucas',
     nome: 'Lucas Kobayashi',
     rm: '569905',
-    funcao: 'Responsividade e CSS Grid',
+    funcao: 'Python e lógica da solução',
   },
   {
     id: 'jhonathan',
     nome: 'Jhonathan Dourado',
     rm: '569568',
-    funcao: 'Storytelling e conteúdo',
+    funcao: 'Full stack',
   },
 ]
 
-// Modos que o simulador do SmartLens pode sugerir.
 export const MODOS_SMARTLENS = [
   {
     id: 'macro',
@@ -236,6 +239,7 @@ export const MODOS_SMARTLENS = [
     cena: 'Objeto a poucos centímetros da lente',
     dica: 'Foco travado a 2 cm, com estabilização para tremor de mão.',
     cores: ['#1d3326', '#5f7a3f'],
+    foto: '/cenas/macro.webp',
   },
   {
     id: 'noturno',
@@ -243,6 +247,7 @@ export const MODOS_SMARTLENS = [
     cena: 'Luz baixa e sem tripé',
     dica: 'Exposição longa com fusão de quadros; segure firme por 2 segundos.',
     cores: ['#141a33', '#3a3f7a'],
+    foto: '/cenas/noturno.webp',
   },
   {
     id: 'retrato',
@@ -250,6 +255,7 @@ export const MODOS_SMARTLENS = [
     cena: 'Rosto identificado no quadro',
     dica: 'Desfoque de fundo com o desenho das lentes ZEISS Biotar.',
     cores: ['#2c1a20', '#8a5560'],
+    foto: '/cenas/retrato.webp',
   },
   {
     id: 'documento',
@@ -257,6 +263,7 @@ export const MODOS_SMARTLENS = [
     cena: 'Texto e bordas retas no quadro',
     dica: 'Recorte automático, perspectiva corrigida e contraste de leitura.',
     cores: ['#2e2a1b', '#8c7d4f'],
+    foto: '/cenas/documento.webp',
   },
   {
     id: 'paisagem',
@@ -264,12 +271,14 @@ export const MODOS_SMARTLENS = [
     cena: 'Horizonte amplo e céu claro',
     dica: 'HDR em 200 MP, sem estourar o céu nem fechar as sombras.',
     cores: ['#16262e', '#4d7d86'],
+    foto: '/cenas/paisagem.webp',
   },
   {
     id: 'movimento',
-    nome: 'Ação',
+    nome: 'Esportivo',
     cena: 'Movimento rápido atravessando o quadro',
     dica: 'Obturador curto para congelar o assunto, com foco contínuo.',
     cores: ['#2a1c14', '#94643a'],
+    foto: '/cenas/esportivo.webp',
   },
 ]

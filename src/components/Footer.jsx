@@ -1,6 +1,6 @@
+import BotaoAnimado from './BotaoAnimado'
 import Logo from './Logo'
 
-/** Rodape: chamada final da campanha, atalhos e identificacao da entrega. */
 export default function Footer({ secoes, integrantes }) {
   const ano = new Date().getFullYear()
 
@@ -14,9 +14,9 @@ export default function Footer({ secoes, integrantes }) {
             A interface inteligente do novo JOVI transforma a sua visão em foto sem pedir licença
             ao menu.
           </p>
-          <a className="botao botao--primario" href="#demo">
+          <BotaoAnimado elemento="a" className="botao botao--primario" href="#demo">
             Testar o SmartLens
-          </a>
+          </BotaoAnimado>
         </div>
 
         <nav className="rodape__coluna" aria-label="Navegação do rodapé">
@@ -38,6 +38,15 @@ export default function Footer({ secoes, integrantes }) {
                 {integrante.nome} — RM {integrante.rm}
               </li>
             ))}
+          </ul>
+
+          <p className="rodape__titulo rodape__titulo--espacado">Entrega irmã</p>
+          <ul>
+            <li>
+              <a href="https://github.com/Jhowzxcv/jovi-smartlens" rel="noopener">
+                Landing page de Front-End Design
+              </a>
+            </li>
           </ul>
         </div>
       </div>

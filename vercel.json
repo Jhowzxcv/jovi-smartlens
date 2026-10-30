@@ -1,0 +1,8 @@
+{
+  "rewrites": [
+    {
+      "source": "/((?!api/|cenas/|assets/|momentos/|destaques/|favicon.svg|og.jpg).*)",
+      "destination": "/index.html"
+    }
+  ]
+}

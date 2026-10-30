@@ -1,0 +1,26 @@
+{
+  "versao": 1,
+  "proximo_id": 2,
+  "capturas": [
+    {
+      "id": 1,
+      "modo_id": "macro",
+      "modo": "Super Macro",
+      "confianca": 94.9,
+      "distancia": 2.4,
+      "luminosidade": 250,
+      "iso": 200,
+      "abertura": 2.4,
+      "obturador": 500,
+      "registro": "29/10/2026 21:00"
+    }
+  ],
+  "preferencias": {
+    "macro": true,
+    "noturno": true,
+    "retrato": true,
+    "documento": true,
+    "paisagem": true,
+    "esportivo": true
+  }
+}

@@ -1,7 +1,6 @@
 import VisorCamera from './VisorCamera'
 
-/** Card de uma tela da interface (filho de <Galeria />). */
-export default function CardTela({ titulo, legenda, modo, cenaCurta, exif, cores }) {
+export default function CardTela({ titulo, legenda, modo, cenaCurta, exif, cores, foto }) {
   return (
     <figure className="tela">
       <div className="tela__palco">
@@ -10,6 +9,7 @@ export default function CardTela({ titulo, legenda, modo, cenaCurta, exif, cores
           cena={cenaCurta}
           cores={cores}
           exif={exif}
+          foto={foto}
           tamanho="compacto"
         />
       </div>

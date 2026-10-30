@@ -1,9 +1,13 @@
 import { useEffect, useRef, useState } from 'react'
+import { AnimatePresence } from 'framer-motion'
 
+import BotaoAnimado from './BotaoAnimado'
 import CabecalhoSecao from './CabecalhoSecao'
 import VisorCamera from './VisorCamera'
 import CapturaCard from './CapturaCard'
+import NumeroAnimado from './NumeroAnimado'
 import Revelar from './Revelar'
+import { MODOS_SMARTLENS } from '../data/conteudo'
 import {
   mediaConfianca,
   melhorCaptura,
@@ -11,11 +15,6 @@ import {
   tempoEconomizado,
 } from '../utils/camera'
 
-/**
- * Protótipo interativo do SmartLens.
- * As capturas vêm do componente pai (App) e ficam salvas no localStorage;
- * a leitura da cena e os números do painel usam operações de Math.
- */
 export default function SmartLensDemo({
   capturas,
   ultimaCaptura,
@@ -27,7 +26,6 @@ export default function SmartLensDemo({
   const [lendo, setLendo] = useState(false)
   const temporizador = useRef(null)
 
-  // Limpa o temporizador se o componente sair da tela no meio da leitura.
   useEffect(() => () => clearTimeout(temporizador.current), [])
 
   function lerCena() {
@@ -41,12 +39,21 @@ export default function SmartLensDemo({
 
   const idMelhor = melhorCaptura(capturas)
   const mostrandoCaptura = Boolean(ultimaCaptura) && !lendo
+  const proxima = MODOS_SMARTLENS[framesDisparados % MODOS_SMARTLENS.length]
 
   const painel = [
-    { id: 'total', termo: 'Leituras feitas', valor: framesDisparados },
-    { id: 'media', termo: 'Confiança média', valor: `${mediaConfianca(capturas)}%` },
+    { id: 'total', termo: 'Leituras feitas', valor: <NumeroAnimado valor={framesDisparados} /> },
+    {
+      id: 'media',
+      termo: 'Confiança média',
+      valor: <NumeroAnimado valor={mediaConfianca(capturas)} sufixo="%" casasDecimais={1} />,
+    },
     { id: 'modo', termo: 'Modo mais sugerido', valor: modoMaisUsado(capturas) },
-    { id: 'tempo', termo: 'Segundos poupados', valor: `${tempoEconomizado(capturas.length)} s` },
+    {
+      id: 'tempo',
+      termo: 'Estimativa ilustrativa de tempo',
+      valor: <NumeroAnimado valor={tempoEconomizado(capturas.length)} sufixo=" s" casasDecimais={1} />,
+    },
   ]
 
   return (
@@ -55,42 +62,50 @@ export default function SmartLensDemo({
         <CabecalhoSecao
           rotulo="Protótipo"
           titulo="Leia uma cena e veja a sugestão aparecer"
-          texto="Cada leitura simula o que o aparelho faria: identifica a cena, calcula a confiança e já aplica os parâmetros. As capturas ficam salvas no seu navegador, então elas continuam aqui quando você voltar."
+          texto="Prévia ilustrativa da Sprint 3: as cenas são alternadas e os parâmetros são simulados. Para testar o fluxo completo, abra a Central."
         />
 
         <div className="demo">
           <Revelar className="demo__aparelho">
             <VisorCamera
-              modo={mostrandoCaptura ? ultimaCaptura.modo : 'Super Macro'}
+              modo={mostrandoCaptura ? ultimaCaptura.modo : proxima.nome}
               cena={
                 lendo
                   ? 'Avaliando distância, luz e conteúdo'
                   : mostrandoCaptura
                     ? ultimaCaptura.cena
-                    : 'Aguardando a primeira leitura'
+                    : 'Aguardando a próxima leitura'
               }
               confianca={mostrandoCaptura ? ultimaCaptura.confianca : null}
-              cores={mostrandoCaptura ? ultimaCaptura.cores : undefined}
+              cores={mostrandoCaptura ? ultimaCaptura.cores : proxima.cores}
               exif={
                 mostrandoCaptura
                   ? `f/${ultimaCaptura.abertura} · 1/${ultimaCaptura.obturador} · ISO ${ultimaCaptura.iso}`
                   : '24 mm · f/1.6 · ISO auto'
               }
+              foto={mostrandoCaptura ? ultimaCaptura.foto : proxima.foto}
               lendo={lendo}
             />
 
             <div className="demo__controles">
-              <button className="botao botao--primario" type="button" onClick={lerCena} disabled={lendo}>
+              <BotaoAnimado
+                className="botao botao--primario"
+                type="button"
+                onClick={lerCena}
+                disabled={lendo}
+                inativo={lendo}
+              >
                 {lendo ? 'Lendo a cena…' : 'Ler a cena'}
-              </button>
-              <button
+              </BotaoAnimado>
+              <BotaoAnimado
                 className="botao botao--vazado"
                 type="button"
                 onClick={aoLimpar}
                 disabled={capturas.length === 0}
+                inativo={capturas.length === 0}
               >
                 Limpar capturas
-              </button>
+              </BotaoAnimado>
             </div>
 
             {mostrandoCaptura && (
@@ -116,14 +131,16 @@ export default function SmartLensDemo({
               </p>
             ) : (
               <ul className="capturas">
-                {capturas.map((captura) => (
-                  <CapturaCard
-                    key={captura.id}
-                    captura={captura}
-                    melhor={captura.id === idMelhor}
-                    aoApagar={aoApagar}
-                  />
-                ))}
+                <AnimatePresence initial={false}>
+                  {capturas.map((captura) => (
+                    <CapturaCard
+                      key={captura.id}
+                      captura={captura}
+                      melhor={captura.id === idMelhor}
+                      aoApagar={aoApagar}
+                    />
+                  ))}
+                </AnimatePresence>
               </ul>
             )}
           </div>

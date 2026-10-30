@@ -1,11 +1,12 @@
 import CabecalhoSecao from './CabecalhoSecao'
 import CardMomento from './CardMomento'
+import FundoParalaxe from './FundoParalaxe'
 import Revelar from './Revelar'
 
-/** A narrativa da campanha de minivídeos, em três momentos. */
 export default function Historia({ momentos }) {
   return (
-    <section className="secao secao--escura" id="historia">
+    <section className="secao secao--escura secao--paralaxe" id="historia">
+      <FundoParalaxe posicao="esquerda" cor="#546fff" />
       <div className="container">
         <CabecalhoSecao
           tema="escuro"
@@ -22,6 +23,7 @@ export default function Historia({ momentos }) {
                 titulo={momento.titulo}
                 texto={momento.texto}
                 cores={momento.cores}
+                foto={momento.foto}
               />
             </Revelar>
           ))}

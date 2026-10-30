@@ -1,26 +1,35 @@
-import { useRevelar } from '../hooks/useRevelar'
+import { motion, useReducedMotion } from 'framer-motion'
 
-/**
- * Embrulha qualquer bloco na animacao de entrada por rolagem.
- * O atraso permite escalonar itens de uma mesma grade.
- */
+import { MOLA_ENTRADA } from '../animacoes'
+
+const variantes = {
+  oculto: { opacity: 0, y: 18 },
+  visivel: { opacity: 1, y: 0 },
+}
+
 export default function Revelar({
   children,
   className = '',
   atraso = 0,
-  elemento: Elemento = 'div',
+  elemento = 'div',
+  style,
   ...resto
 }) {
-  const [alvo, visivel] = useRevelar()
+  const semMovimento = useReducedMotion()
+  const Componente = motion[elemento]
 
   return (
-    <Elemento
-      ref={alvo}
-      className={`revelar ${visivel ? 'revelar--visivel' : ''} ${className}`.trim()}
-      style={{ transitionDelay: `${atraso}ms` }}
+    <Componente
+      className={`revelar ${className}`.trim()}
+      style={style}
+      variants={variantes}
+      initial={semMovimento ? false : 'oculto'}
+      whileInView="visivel"
+      viewport={{ once: true, amount: 0.05, margin: '0px 0px -10% 0px' }}
+      transition={{ ...MOLA_ENTRADA, delay: atraso / 1000 }}
       {...resto}
     >
       {children}
-    </Elemento>
+    </Componente>
   )
 }

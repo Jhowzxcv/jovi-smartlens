@@ -1,12 +1,7 @@
-/**
- * Compara o caminho até a foto. A contagem de toques vem do próprio array de
- * etapas, então o número nunca desencontra da lista ao lado.
- */
 export default function CaminhoToques({ rotulo, etapas, destaque = false }) {
   return (
     <article className={`caminho ${destaque ? 'caminho--destaque' : ''}`}>
       <p className="rotulo">{rotulo}</p>
-
       <ol className="caminho__etapas">
         {etapas.map((etapa) => (
           <li key={etapa}>{etapa}</li>

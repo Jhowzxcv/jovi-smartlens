@@ -1,14 +1,5 @@
 import { useEffect, useState } from 'react'
 
-/**
- * Hook customizado que espelha um estado do React no localStorage do navegador.
- * Assim as capturas simuladas e as mensagens de contato continuam salvas
- * mesmo depois que o usuario fecha a aba.
- *
- * @param {string} chave  chave usada dentro do localStorage
- * @param {*} valorInicial valor usado quando ainda nao existe nada salvo
- * @returns {[*, Function, Function]} valor, funcao de atualizacao e funcao de limpeza
- */
 export function useLocalStorage(chave, valorInicial) {
   const [valor, setValor] = useState(() => {
     try {

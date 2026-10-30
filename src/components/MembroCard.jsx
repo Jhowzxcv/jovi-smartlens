@@ -1,4 +1,3 @@
-/** Card de um integrante da equipe (filho de <Equipe />). */
 export default function MembroCard({ nome, rm, funcao }) {
   const iniciais = nome
     .split(' ')

@@ -2,7 +2,6 @@ import CabecalhoSecao from './CabecalhoSecao'
 import PersonaCard from './PersonaCard'
 import Revelar from './Revelar'
 
-/** Secao "Público-Alvo": quem trava hoje e o que muda com a sugestão. */
 export default function PublicoAlvo({ personas }) {
   return (
     <section className="secao" id="publico">

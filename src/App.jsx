@@ -27,18 +27,12 @@ import {
   EQUIPE,
 } from './data/conteudo'
 
-/**
- * Componente pai da aplicacao.
- * Concentra o estado (capturas simuladas, contador de leituras e mensagens de
- * contato) e distribui tudo para os componentes filhos por meio de props.
- */
 export default function App() {
   const [capturas, setCapturas, limparCapturas] = useLocalStorage('jovi:capturas', [])
   const [contador, setContador, zerarContador] = useLocalStorage('jovi:contador', 0)
   const [mensagens, setMensagens, limparMensagens] = useLocalStorage('jovi:mensagens', [])
   const [ultimaCaptura, setUltimaCaptura] = useState(null)
 
-  // Simula o SmartLens lendo a cena e sugerindo um modo.
   function capturar() {
     const proximaLeitura = contador + 1
     const nova = gerarCaptura(proximaLeitura)
@@ -65,12 +59,10 @@ export default function App() {
   return (
     <div className="app">
       <Header secoes={SECOES} />
-
+      <aside className="s4 bg-blue-50 px-5 py-3 text-center text-sm text-blue-950">Protótipo acadêmico · Cenas e sensores simulados · <a className="font-bold underline" href="/entrar">Entrar na Central</a> · <a className="underline" href="/ajuda">Como usar</a></aside>
       <main id="conteudo">
         <Carrossel slides={SLIDES} />
-
         <Destaques destaques={DESTAQUES} />
-
         <Solucao
           recursos={RECURSOS}
           caminhoHoje={CAMINHO_HOJE}
@@ -78,7 +70,6 @@ export default function App() {
         />
 
         <Historia momentos={MOMENTOS} />
-
         <SmartLensDemo
           capturas={capturas}
           ultimaCaptura={ultimaCaptura}
@@ -89,11 +80,8 @@ export default function App() {
         />
 
         <PublicoAlvo personas={PERSONAS} />
-
         <Galeria telas={TELAS} />
-
         <Equipe integrantes={EQUIPE} />
-
         <Contato
           mensagens={mensagens}
           aoEnviar={registrarMensagem}

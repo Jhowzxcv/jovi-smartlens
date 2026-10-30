@@ -2,7 +2,6 @@ import CabecalhoSecao from './CabecalhoSecao'
 import MembroCard from './MembroCard'
 import Revelar from './Revelar'
 
-/** Secao "Nossa Equipe": quem assinou cada parte do projeto. */
 export default function Equipe({ integrantes }) {
   return (
     <section className="secao" id="equipe">
@@ -10,7 +9,7 @@ export default function Equipe({ integrantes }) {
         <CabecalhoSecao
           rotulo="Nossa Equipe"
           titulo="Quem desenvolveu o JOVI SmartLens"
-          texto="Somos quatro alunos da FIAP no Challenge 2026 em parceria com a JOVI. Levamos a solução do Story Canvas até este protótipo em React."
+          texto="Somos quatro alunos da FIAP no Challenge 2026 em parceria com a JOVI. Levamos a solução do Story Canvas até este protótipo."
         />
 
         <div className="grade-cards">

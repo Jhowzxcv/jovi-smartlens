@@ -18,15 +18,16 @@ const TRACOS = {
       <path d="M11 27c0-5 2.5-8 5-8s5 3 5 8" />
     </>
   ),
-  memoria: (
+  manual: (
     <>
-      <path d="M27 16a11 11 0 1 1-3.5-8" />
-      <path d="M27 5v7h-7" />
+      <path d="M8 6v20M16 6v20M24 6v20" />
+      <circle cx="8" cy="12" r="2.4" fill="currentColor" stroke="none" />
+      <circle cx="16" cy="20" r="2.4" fill="currentColor" stroke="none" />
+      <circle cx="24" cy="9" r="2.4" fill="currentColor" stroke="none" />
     </>
   ),
 }
 
-/** Pequeno traco que acompanha cada recurso (filho de <CardRecurso />). */
 export default function IconeRecurso({ nome }) {
   return (
     <svg className="icone" viewBox="0 0 32 32" aria-hidden="true" focusable="false">

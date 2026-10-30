@@ -1,8 +1,5 @@
-/**
- * O visor do JOVI X300 Ultra: leitura do sensor no topo, molduras de
- * enquadramento e o card do SmartLens no rodapé, na altura do polegar.
- * Componente filho reutilizado pelo carrossel, pelo protótipo e pela galeria.
- */
+import { motion, useMotionValue, useReducedMotion, useSpring, useTransform } from 'framer-motion'
+
 export default function VisorCamera({
   modo = 'Super Macro',
   cena = 'Objeto a 2,4 cm da lente',
@@ -11,14 +8,53 @@ export default function VisorCamera({
   exif = '24 mm · f/1.8 · 1/200 · ISO 100',
   lendo = false,
   tamanho = 'normal',
+  foto = null,
 }) {
+  const semMovimento = useReducedMotion()
+
+  const x = useMotionValue(0)
+  const y = useMotionValue(0)
+  const rotateX = useSpring(useTransform(y, [-0.5, 0.5], [5, -5]), {
+    stiffness: 90,
+    damping: 26,
+    mass: 1.1,
+  })
+  const rotateY = useSpring(useTransform(x, [-0.5, 0.5], [-5, 5]), {
+    stiffness: 90,
+    damping: 26,
+    mass: 1.1,
+  })
+
+  function moverPonteiro(evento) {
+    if (semMovimento || evento.pointerType !== 'mouse') return
+    const limites = evento.currentTarget.getBoundingClientRect()
+    x.set((evento.clientX - limites.left) / limites.width - 0.5)
+    y.set((evento.clientY - limites.top) / limites.height - 0.5)
+  }
+
+  function resetarPonteiro() {
+    x.set(0)
+    y.set(0)
+  }
+
   return (
     <div
       className={`visor visor--${tamanho}`}
-      style={{ '--cena-a': cores[0], '--cena-b': cores[1] }}
+      style={{ '--cena-a': cores[0], '--cena-b': cores[1], perspective: 900 }}
     >
-      <div className="visor__corpo">
+      <motion.div
+        className="visor__corpo"
+        style={{ rotateX: semMovimento ? 0 : rotateX, rotateY: semMovimento ? 0 : rotateY }}
+        onPointerMove={moverPonteiro}
+        onPointerLeave={resetarPonteiro}
+      >
         <div className="visor__tela">
+          {foto && (
+            <span className="visor__cena" aria-hidden="true">
+              <img src={foto} alt="" loading="lazy" decoding="async" />
+            </span>
+          )}
+
           <p className="visor__leitura">
             <span className={lendo ? 'visor__estado visor__estado--lendo' : 'visor__estado'}>
               {lendo ? 'lendo cena' : 'pronta'}
@@ -50,7 +86,7 @@ export default function VisorCamera({
             <span className="visor__troca" />
           </div>
         </div>
-      </div>
+      </motion.div>
     </div>
   )
 }

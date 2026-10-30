@@ -2,7 +2,6 @@ import CabecalhoSecao from './CabecalhoSecao'
 import CardTela from './CardTela'
 import Revelar from './Revelar'
 
-/** Secao "Galeria": as telas da interface em quatro cenarios de uso. */
 export default function Galeria({ telas }) {
   return (
     <section className="secao secao--clara" id="galeria">
@@ -23,6 +22,7 @@ export default function Galeria({ telas }) {
                 cenaCurta={tela.cenaCurta}
                 exif={tela.exif}
                 cores={tela.cores}
+                foto={tela.foto}
               />
             </Revelar>
           ))}

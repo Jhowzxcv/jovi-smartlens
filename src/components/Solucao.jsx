@@ -1,15 +1,13 @@
 import CabecalhoSecao from './CabecalhoSecao'
 import CaminhoToques from './CaminhoToques'
 import CardRecurso from './CardRecurso'
+import FundoParalaxe from './FundoParalaxe'
 import Revelar from './Revelar'
 
-/**
- * Secao "A Solução": o problema medido em toques e os quatro recursos que o
- * SmartLens coloca no lugar do menu.
- */
 export default function Solucao({ recursos, caminhoHoje, caminhoSmartLens }) {
   return (
-    <section className="secao" id="solucao">
+    <section className="secao secao--paralaxe" id="solucao">
+      <FundoParalaxe posicao="direita" cor="var(--azul)" />
       <div className="container">
         <CabecalhoSecao
           rotulo="A Solução"

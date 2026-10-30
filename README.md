@@ -1,217 +1,84 @@
-# JOVI SmartLens — Landing Page em React
+# JOVI SmartLens — Sprint 4
 
-Projeto da disciplina **Web Development** (Challenge FIAP 2026 — Sprint 3), em parceria com a
-**JOVI Smartphone**.
+Evolução do mesmo projeto da Sprint 3, em entrega conjunta de Front-end Design e Web Development. A landing page foi preservada e recebeu a Central de Leituras, com simulação de contexto, preferência por modo, histórico e intercâmbio JSON com Python.
 
-A aplicação é a migração para **React** do protótipo da nossa solução de câmera inteligente, o
-**JOVI SmartLens**: uma interface que lê a cena (distância, luz e conteúdo do enquadramento) e
-sugere o modo certo no rodapé do visor, a um toque do polegar — sem submenu, sem ajuste manual de
-ISO ou foco.
+## Execução
 
-A página traz as seções pedidas no escopo do Challenge: **A Solução**, **Público-Alvo**,
-**Galeria**, **Nossa Equipe** e **Contato**, além de um **protótipo interativo** do SmartLens.
+Requisito: Node.js 20.19+ (ou 22.12+). Na pasta do projeto:
 
----
-
-## Sumário
-
-- [Tecnologias utilizadas](#tecnologias-utilizadas)
-- [Como instalar as dependências](#como-instalar-as-dependências)
-- [Como executar o projeto](#como-executar-o-projeto)
-- [Usuários e senhas](#usuários-e-senhas)
-- [Direção visual](#direção-visual)
-- [Estrutura de componentes](#estrutura-de-componentes)
-- [Requisitos atendidos](#requisitos-atendidos)
-- [Onde e como a IA foi utilizada](#onde-e-como-a-ia-foi-utilizada)
-- [Links](#links)
-- [Integrantes](#integrantes)
-
----
-
-## Tecnologias utilizadas
-
-| Tecnologia | Uso no projeto |
-| --- | --- |
-| **React 18** | Biblioteca de interface, com componentes funcionais e comunicação pai → filho via props |
-| **Vite 5** | Ferramenta de build e servidor de desenvolvimento |
-| **JavaScript (ES Modules)** | Linguagem da aplicação |
-| **CSS3 (CSS Grid + Media Queries)** | Layout em grid e responsividade Desktop / Tablet / Mobile |
-| **HTML5 semântico** | `header`, `nav`, `main`, `section`, `article`, `aside`, `figure`, `dl`, `footer` |
-| **IntersectionObserver** | Animação de entrada dos blocos durante a rolagem |
-| **localStorage** | Persistência das capturas simuladas, do contador de leituras e das mensagens de contato |
-| **Web API `Math`** | Simulação da leitura de cena (randomização, arredondamento, média, potência) |
-| **Google Fonts** | Figtree (com fallback local caso não haja internet) |
-| **Git + Vercel** | Versionamento e deploy |
-
-Pré-requisito: **Node.js 18 ou superior** (desenvolvido e testado no Node 24) com o **npm**
-instalado.
-
-## Como instalar as dependências
-
-```bash
-# na raiz do projeto (pasta jovi-smartlens)
-npm install
-```
-
-## Como executar o projeto
-
-**Ambiente de desenvolvimento:**
-
-```bash
+```sh
+npm ci
 npm run dev
 ```
 
-O terminal exibirá o endereço local (por padrão <http://localhost:5173>). Abra no navegador.
+Abra a URL exibida pelo Vite (normalmente http://localhost:5173). Para produção e testes:
 
-**Gerar a versão de produção e testá-la localmente:**
-
-```bash
-npm run build     # gera a pasta dist/
-npm run preview   # serve a build de produção (por padrão em http://localhost:4173)
+```sh
+npm run build
+npm run preview
+npm test
 ```
 
-> Não existe back-end neste projeto: toda a persistência é feita no `localStorage` do navegador,
-> então não há servidor adicional para subir.
+O pacote local também inclui `dist/` já compilado e `visualizar.py`. Com Python 3.10+, execute `python visualizar.py` e abra http://127.0.0.1:8000 para revisar a compilação sem instalar dependências Node.
 
-## Usuários e senhas
+Não há servidor de back-end obrigatório. O catálogo mockado é servido em `/api/modos.json`; o clima usa fetch para a API pública Open-Meteo, com timeout e tratamento de erro.
 
-O projeto **não possui autenticação**. Todas as seções e o protótipo interativo estão abertos,
-sem necessidade de login, usuário ou senha.
+## Acesso de demonstração
 
-## Direção visual
+- Usuário: `demo@smartlens.local`
+- Senha: `SmartLens4!`
+- A sessão fica no sessionStorage. É proteção demonstrativa de navegação, sem autenticação segura, usuários reais ou dados pessoais.
 
-A página segue a linguagem visual do site da **vivo** (vivo.com/pt), marca-mãe da JOVI, para que
-a solução se apresente dentro da identidade do grupo:
+## Rotas
 
-- **Cores da marca:** azul `#415fff` (com `#546fff` no hover), texto `#242933`, apoio `#73859f` e
-  superfícies claras `#f5f7fa` / `#f0f2f5` com linhas `#e9edf5`. As faixas escuras usam `#161b26`.
-- **Tipografia:** família única geométrica (Figtree, no lugar da vivoSans do site original), com
-  títulos em 700 e frases em caixa normal — sem caixa alta decorativa.
-- **Formas:** cantos de 24px nos cards, 18px nos blocos internos e botões em pílula, como no site
-  de origem.
-- **Movimento:** curva `cubic-bezier(.33, 0, .67, 1)` em todas as transições, carrossel de abertura
-  com troca automática a cada 7s e entrada encadeada do conteúdo, cards que sobem no hover e blocos
-  que aparecem na rolagem via IntersectionObserver. Tudo desligado sob `prefers-reduced-motion`.
-- **Estrutura:** carrossel de destaques, faixa de dois cards, seções centralizadas com rótulo em
-  azul, grades de cards de produto e rodapé escuro — a mesma sequência de blocos da vivo.
+- `/` — landing page pública da solução.
+- `/entrar` — acesso de demonstração.
+- `/ajuda` — guia público.
+- `/app` — Central, protegida por sessão demonstrativa; redireciona para `/entrar` sem sessão.
 
-## Estrutura de componentes
+## O que mudou
 
-O `App` é o componente **pai**: guarda o estado da aplicação (capturas, contador de leituras e
-mensagens) e distribui dados e funções para os **filhos** por meio de *props*.
+- React: componentes funcionais, props e React Router.
+- Tailwind CSS 4 no Vite: layouts e controles da Central, login e ajuda; identidade visual e CSS anterior preservados na landing page.
+- Hooks nativos: useState, useEffect, useMemo, useCallback e useRef.
+- Hooks próprios: useCentral (estado validado e persistência), useApi (fetch, timeout e estados) e useLocalStorage (demo pública herdada).
+- Leitura contextual com aceitação ou dispensa explícita; preferências por modo e filtro.
+- Persistência em localStorage, IDs monotônicos e remoção com desfazer da última leitura da sessão.
+- Integração de arquivo JSON com o Python: importar, exportar e validar o contrato versão 1.
+- API mockada de modos e consulta externa Open-Meteo.
+- Layout com breakpoints de celular, tablet e desktop, labels e mensagens de estado.
 
-```
-src/
-├─ main.jsx                  # ponto de entrada, monta o App
-├─ App.jsx                   # componente pai: estado + props para os filhos
-├─ index.css                 # tokens da marca, CSS Grid e responsividade
-├─ data/
-│  └─ conteudo.js            # todo o conteúdo textual (slides, seções, personas, equipe, modos)
-├─ hooks/
-│  ├─ useLocalStorage.js     # espelha o estado no localStorage
-│  └─ useRevelar.js          # animação de entrada na rolagem (IntersectionObserver)
-├─ utils/
-│  └─ camera.js              # simulação da leitura de cena usando Math
-└─ components/
-   ├─ Header.jsx             # barra fixa com menu e ação principal (filho: Logo)
-   ├─ Carrossel.jsx          # abertura em slides automáticos (filho: VisorCamera)
-   ├─ VisorCamera.jsx        # o visor do aparelho, reutilizado em três seções
-   ├─ Destaques.jsx          # faixa de dois cards de destaque
-   ├─ CabecalhoSecao.jsx     # cabeçalho centralizado reutilizado pelas seções
-   ├─ Revelar.jsx            # embrulha blocos na animação de rolagem
-   ├─ Solucao.jsx            # seção A Solução (filhos: CaminhoToques, CardRecurso)
-   ├─ CaminhoToques.jsx      # comparação de toques até o disparo
-   ├─ CardRecurso.jsx        # um recurso (filho: IconeRecurso)
-   ├─ IconeRecurso.jsx       # traços em SVG dos recursos
-   ├─ Historia.jsx           # a narrativa em três momentos (filho: CardMomento)
-   ├─ CardMomento.jsx        # um momento da história
-   ├─ SmartLensDemo.jsx      # protótipo interativo (filhos: VisorCamera, CapturaCard)
-   ├─ CapturaCard.jsx        # uma captura simulada
-   ├─ PublicoAlvo.jsx        # seção Público-Alvo (filho: PersonaCard)
-   ├─ PersonaCard.jsx        # ficha de uma persona
-   ├─ Galeria.jsx            # seção Galeria (filho: CardTela)
-   ├─ CardTela.jsx           # uma tela da interface (filho: VisorCamera)
-   ├─ Equipe.jsx             # seção Nossa Equipe (filho: MembroCard)
-   ├─ MembroCard.jsx         # card de um integrante
-   ├─ Contato.jsx            # formulário validado + histórico de mensagens
-   ├─ Footer.jsx             # rodapé (filho: Logo)
-   └─ Logo.jsx               # marca em SVG
-```
+## Integração com Python
 
-### localStorage
+1. No Python da Sprint 4, registre uma leitura e escolha 8 para exportar JSON.
+2. Entre em `/app` e use Importar JSON do Python.
+3. Use Exportar JSON para Python e, no terminal, a opção 9.
 
-| Chave | Conteúdo |
-| --- | --- |
-| `jovi:capturas` | Últimas 12 capturas simuladas (modo, cena, confiança e parâmetros) |
-| `jovi:contador` | Número de leituras já feitas, usado no painel do protótipo |
-| `jovi:mensagens` | Últimas 20 mensagens enviadas no formulário de contato |
+A importação adiciona leituras, com IDs locais novos. Importar o mesmo arquivo novamente adiciona outra cópia. As preferências locais são preservadas. Limites: 10 MB e 10000 registros. `test/exemplo_python.json` é um exemplo sintético; `test/retorno_react.json` é uma saída dos testes de intercâmbio.
 
-As três são lidas na inicialização e regravadas a cada mudança pelo hook `useLocalStorage`.
-Os botões *Limpar capturas* e *Apagar histórico* removem os dados do navegador.
+## Testes e limites
 
-### Operações com `Math`
+Build de produção executado, quatro testes JavaScript e sete testes Python aprovados. Intercâmbio Python → React → Python validado. API Open-Meteo respondeu HTTP 200. O fluxo de login e aceitação da Central foi conferido no Chrome local.
 
-Concentradas em `src/utils/camera.js`:
+O protótipo não tira fotos nem controla sensores reais. A confiança é calculada por regras, não é uma medida de precisão de IA. Imagens e recursos ópticos apresentados são conceituais. A estimativa de tempo herdada da demo pública é ilustrativa. Não foram realizados testes de usabilidade com participantes nem testes em aparelhos físicos.
 
-- `Math.random()` + `Math.floor()` — sorteio do modo de câmera detectado;
-- `Math.pow()` + `Math.round()` — números aleatórios com casas decimais controladas;
-- `Math.min()` / `Math.max()` — limites da confiança da detecção e do obturador;
-- `Math.round()` — ISO, abertura, média de confiança, distância e segundos poupados;
-- média, contagem e máximo — confiança média, modo mais sugerido e a captura de maior confiança,
-  que é a destacada em azul na lista.
+## Repositório e publicação
 
-## Requisitos atendidos
+- Repositório de origem da Sprint 3: https://github.com/Jhowzxcv/jovi-smartlens
+- Sprint 4: alterações preparadas localmente na branch `sprint-4`; não publicadas.
+- Deploy Vercel da Sprint 4: não publicado, conforme a escolha de manter a revisão local.
+- `vercel.json` inclui fallback de navegação para rotas diretas. Quando houver publicação autorizada, usar build `npm run build` e diretório `dist`, conferir `/app`, `/ajuda` e os arquivos estáticos.
 
-- **React com componentes funcionais e imports** — 23 componentes em `src/components`, todos
-  funcionais, importados e compostos a partir do `App`.
-- **Estrutura pai → filho** — cabeçalho, corpo e rodapé recebem dados e callbacks do `App` por
-  props (ex.: `App → Galeria → CardTela → VisorCamera`).
-- **localStorage** — capturas, contador e mensagens persistidos via hook customizado.
-- **Operações com `Math`** — randomização, arredondamento e estatísticas do protótipo.
-- **HTML semântico** — `header`, `nav`, `main`, `section`, `article`, `aside`, `figure`/
-  `figcaption`, `dl` e `footer`.
-- **CSS Grid** — grid container e grid item em toda a página: barra superior, carrossel (os
-  slides dividem a mesma célula), destaques, comparação, grades de cards, painel do protótipo,
-  galeria, contato e rodapé.
-- **Responsividade** — Desktop (≥ 1025px), Tablet (641px–1024px) e Mobile (≤ 640px), com menu
-  sanduíche a partir do tablet. Testado com emulação de dispositivo em 390px, 834px e 1440px.
-- **Acessibilidade** — link "pular para o conteúdo", `aria-expanded`/`aria-label` na navegação,
-  `aria-invalid` nos campos com erro, `role="img"` com descrição nos mockups, foco visível e
-  suporte a `prefers-reduced-motion`.
+## Uso de IA e autoria
 
-## Onde e como a IA foi utilizada
+A Sprint 4 foi preparada com assistência de IA pelo Codex para evolução do código, integração JSON, testes, textos técnicos e organização da entrega, a partir dos arquivos já entregues pela equipe na Sprint 3. As fotografias ilustrativas são os mesmos arquivos da Sprint 3, cujo README identifica geração por IA; não foram criadas novas fotografias. A revisão humana da equipe ainda é necessária.
 
-A inteligência artificial (Claude, da Anthropic) foi utilizada como apoio ao desenvolvimento do
-front-end: a partir do nosso Story Canvas da Sprint 3 e do documento do Challenge, a IA ajudou a
-estruturar a árvore de componentes React, a escrever a base do CSS Grid responsivo, a revisar a
-lógica de `localStorage` e das funções com `Math` e, numa segunda passada, a adaptar a página à
-linguagem visual do site da vivo (cores, tipografia, formato dos blocos e animações), inclusive
-corrigindo problemas encontrados em capturas de tela do próprio layout. Todo o conteúdo de negócio (proposta
-do SmartLens, personas, narrativa e mensagens da campanha) foi definido pela equipe, e o código
-foi lido, testado (`npm run build` e testes manuais nos três breakpoints) e ajustado por nós antes
-da entrega. A IA **não** é usada dentro do produto final: a "inteligência" do SmartLens exibida na
-página é uma simulação local em JavaScript.
+A atividade de Front-end no Teams informa que IA pode ser usada apenas para aprendizado e brainstorming e não para escrever, completar ou revisar a atividade. Este pacote é material local para revisão e estudo; não deve ser apresentado como produção sem assistência de IA. A equipe deve alinhar o uso ao critério do professor antes de qualquer envio.
 
-## Links
+## Tecnologias e fontes
 
-- **Repositório Git:** <https://github.com/Jhowzxcv/jovi-smartlens>
-- **Deploy na Vercel:** _(preencher com o link gerado após o deploy)_
+React 18, React Router 7, Tailwind CSS 4, Vite 7, Framer Motion, GSAP e Three.js (recursos visuais herdados). Dependências exatas em package-lock.json. Documentação: https://tailwindcss.com/docs/installation/using-vite e https://open-meteo.com/en/docs. Dados meteorológicos Open-Meteo sob CC BY 4.0.
 
-### Como publicar na Vercel
+## Equipe
 
-1. Suba o projeto para um repositório no GitHub.
-2. Em <https://vercel.com>, escolha **Add New → Project** e importe o repositório.
-3. A Vercel detecta o Vite automaticamente. Se precisar preencher manualmente:
-   - **Framework Preset:** Vite
-   - **Build Command:** `npm run build`
-   - **Output Directory:** `dist`
-4. Clique em **Deploy** e copie a URL gerada para este README e para o documento de entrega.
-
-## Integrantes
-
-| Nome | RM | Responsabilidade |
-| --- | --- | --- |
-| João Matheus Feliciano de Bueno | 569850 | Front-end e componentização React |
-| Pedro Viana | 572971 | UX/UI e desenho da interface |
-| Lucas Kobayashi | 569905 | Responsividade e CSS Grid |
-| Jhonathan Dourado | 569568 | Storytelling e conteúdo |
+Ver INTEGRANTES.TXT: João Matheus Feliciano de Bueno, Pedro Viana, Lucas Kobayashi e Jhonathan dos Santos Dourado.
