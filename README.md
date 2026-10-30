@@ -65,15 +65,15 @@ O protótipo não tira fotos nem controla sensores reais. A confiança é calcul
 ## Repositório e publicação
 
 - Repositório: https://github.com/Jhowzxcv/jovi-smartlens
-- Sprint 4: versão revisada publicada na branch main.
-- Deploy Vercel: https://jovi-smartlens.vercel.app (validar a implantação da versão revisada após o build).
-- `vercel.json` inclui fallback de navegação para rotas diretas. Quando houver publicação autorizada, usar build `npm run build` e diretório `dist`, conferir `/app`, `/ajuda` e os arquivos estáticos.
+- Sprint 4: commit `3ee22a8` publicado na branch `main`.
+- Deploy Vercel: https://jovi-smartlens.vercel.app — produção READY. `/`, `/entrar`, `/ajuda`, `/app` e `/api/modos.json` responderam HTTP 200 sem autenticação.
+- `vercel.json` inclui fallback de navegação para rotas diretas; as rotas foram conferidas depois da implantação.
 
 ## Uso de IA e autoria
 
 A Sprint 4 foi preparada com assistência de IA pelo Codex para evolução do código, integração JSON, testes, textos técnicos e organização da entrega, a partir dos arquivos já entregues pela equipe na Sprint 3. As fotografias ilustrativas são os mesmos arquivos da Sprint 3, cujo README identifica geração por IA; não foram criadas novas fotografias. A revisão humana da equipe ainda é necessária.
 
-O responsável confirmou que o uso de IA no Front-end é permitido. A assistência de IA está declarada e a revisão da equipe continua sendo necessária. Publicação Git/Vercel autorizada pelo responsável após a revisão local.
+O responsável confirmou que o uso de IA no Front-end é permitido. A assistência de IA está declarada; Git e Vercel foram publicados com autorização do responsável. A revisão da equipe continua necessária antes do vídeo no YouTube.
 
 ## Tecnologias e fontes
 
