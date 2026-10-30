@@ -58,22 +58,22 @@ A importação adiciona leituras, com IDs locais novos. Importar o mesmo arquivo
 
 ## Testes e limites
 
-Build de produção executado, quatro testes JavaScript e sete testes Python aprovados. Intercâmbio Python → React → Python validado. API Open-Meteo respondeu HTTP 200. O fluxo de login e aceitação da Central foi conferido no Chrome local.
+Build de produção executado, quatro testes JavaScript e nove testes Python aprovados. Intercâmbio Python → React → Python validado. API Open-Meteo respondeu HTTP 200. O fluxo de login e aceitação da Central foi conferido no Chrome local.
 
 O protótipo não tira fotos nem controla sensores reais. A confiança é calculada por regras, não é uma medida de precisão de IA. Imagens e recursos ópticos apresentados são conceituais. A estimativa de tempo herdada da demo pública é ilustrativa. Não foram realizados testes de usabilidade com participantes nem testes em aparelhos físicos.
 
 ## Repositório e publicação
 
-- Repositório de origem da Sprint 3: https://github.com/Jhowzxcv/jovi-smartlens
-- Sprint 4: alterações preparadas localmente na branch `sprint-4`; não publicadas.
-- Deploy Vercel da Sprint 4: não publicado, conforme a escolha de manter a revisão local.
+- Repositório: https://github.com/Jhowzxcv/jovi-smartlens
+- Sprint 4: versão revisada publicada na branch main.
+- Deploy Vercel: https://jovi-smartlens.vercel.app (validar a implantação da versão revisada após o build).
 - `vercel.json` inclui fallback de navegação para rotas diretas. Quando houver publicação autorizada, usar build `npm run build` e diretório `dist`, conferir `/app`, `/ajuda` e os arquivos estáticos.
 
 ## Uso de IA e autoria
 
 A Sprint 4 foi preparada com assistência de IA pelo Codex para evolução do código, integração JSON, testes, textos técnicos e organização da entrega, a partir dos arquivos já entregues pela equipe na Sprint 3. As fotografias ilustrativas são os mesmos arquivos da Sprint 3, cujo README identifica geração por IA; não foram criadas novas fotografias. A revisão humana da equipe ainda é necessária.
 
-A atividade de Front-end no Teams informa que IA pode ser usada apenas para aprendizado e brainstorming e não para escrever, completar ou revisar a atividade. Este pacote é material local para revisão e estudo; não deve ser apresentado como produção sem assistência de IA. A equipe deve alinhar o uso ao critério do professor antes de qualquer envio.
+O responsável confirmou que o uso de IA no Front-end é permitido. A assistência de IA está declarada e a revisão da equipe continua sendo necessária. Publicação Git/Vercel autorizada pelo responsável após a revisão local.
 
 ## Tecnologias e fontes
 
