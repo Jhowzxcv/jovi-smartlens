@@ -65,7 +65,7 @@ O protótipo não tira fotos nem controla sensores reais. A confiança é calcul
 ## Repositório e publicação
 
 - Repositório: https://github.com/Jhowzxcv/jovi-smartlens
-- Sprint 4: commit `3ee22a8` publicado na branch `main`.
+- Sprint 4: código publicado em `main` no commit `3ee22a8`; README do repositório atualizado em `e08f1be`.
 - Deploy Vercel: https://jovi-smartlens.vercel.app — produção READY. `/`, `/entrar`, `/ajuda`, `/app` e `/api/modos.json` responderam HTTP 200 sem autenticação.
 - `vercel.json` inclui fallback de navegação para rotas diretas; as rotas foram conferidas depois da implantação.
 
