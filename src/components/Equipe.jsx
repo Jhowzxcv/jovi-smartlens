@@ -9,7 +9,7 @@ export default function Equipe({ integrantes }) {
         <CabecalhoSecao
           rotulo="Nossa Equipe"
           titulo="Quem desenvolveu o JOVI SmartLens"
-          texto="Somos quatro alunos da FIAP no Challenge 2026 em parceria com a JOVI. Levamos a solução do Story Canvas até este protótipo."
+          texto="Equipe LJP Solutions, da FIAP. Projeto desenvolvido para o Challenge JOVI 2026."
         />
 
         <div className="grade-cards">

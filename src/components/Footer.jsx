@@ -11,8 +11,7 @@ export default function Footer({ secoes, integrantes }) {
           <Logo tamanho={38} />
           <p className="rodape__frase">Descomplique a sua arte.</p>
           <p className="rodape__apoio">
-            A interface inteligente do novo JOVI transforma a sua visão em foto sem pedir licença
-            ao menu.
+            Sugestões de modo durante o enquadramento, com os ajustes sempre à mão.
           </p>
           <BotaoAnimado elemento="a" className="botao botao--primario" href="#demo">
             Testar o SmartLens
@@ -40,11 +39,11 @@ export default function Footer({ secoes, integrantes }) {
             ))}
           </ul>
 
-          <p className="rodape__titulo rodape__titulo--espacado">Entrega irmã</p>
+          <p className="rodape__titulo rodape__titulo--espacado">Projeto</p>
           <ul>
             <li>
               <a href="https://github.com/Jhowzxcv/jovi-smartlens" rel="noopener">
-                Landing page de Front-End Design
+                Código no GitHub
               </a>
             </li>
           </ul>
@@ -53,7 +52,7 @@ export default function Footer({ secoes, integrantes }) {
 
       <div className="container rodape__creditos">
         <p>{ano} · Projeto acadêmico FIAP com a JOVI Smartphone</p>
-        <p>Challenge 2026, Sprint 3 · Web Development</p>
+        <p>Challenge 2026, Sprint 4 · Front-end e Web Development</p>
       </div>
     </footer>
   )

@@ -9,7 +9,7 @@ export default function Galeria({ telas }) {
         <CabecalhoSecao
           rotulo="Galeria"
           titulo="A mesma sugestão, quatro cenas diferentes"
-          texto="O padrão não muda de um cenário para o outro: um card discreto no rodapé, o assunto sempre livre e um toque para aceitar. É o que garante que ninguém precise reaprender a câmera a cada situação."
+          texto="Veja como a sugestão aparece em fotos de perto, à noite, em retratos e em documentos."
         />
 
         <div className="galeria">

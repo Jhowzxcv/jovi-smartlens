@@ -50,11 +50,13 @@ Não há servidor de back-end obrigatório. O catálogo mockado é servido em `/
 
 ## Integração com Python
 
+A Sprint 4 de Computational Thinking with Python exige persistência de dados e integração com o restante da solução, por arquivo ou API. A equipe atende a esse requisito pela troca de arquivos JSON entre o programa Python e a Central web.
+
 1. No Python da Sprint 4, registre uma leitura e escolha 8 para exportar JSON.
 2. Entre em `/app` e use Importar JSON do Python.
 3. Use Exportar JSON para Python e, no terminal, a opção 9.
 
-A importação adiciona leituras, com IDs locais novos. Importar o mesmo arquivo novamente adiciona outra cópia. As preferências locais são preservadas. Limites: 10 MB e 10000 registros. `test/exemplo_python.json` é um exemplo sintético; `test/retorno_react.json` é uma saída dos testes de intercâmbio.
+A importação adiciona leituras, com IDs locais novos. Importar o mesmo arquivo novamente adiciona outra cópia. As preferências locais são preservadas. O histórico fica salvo apenas no navegador usado, sem sincronização entre dispositivos. Limites: 10 MB e 10000 registros. `test/exemplo_python.json` é um exemplo sintético; `test/retorno_react.json` é uma saída dos testes de intercâmbio.
 
 ## Testes e limites
 
@@ -65,7 +67,7 @@ O protótipo não tira fotos nem controla sensores reais. A confiança é calcul
 ## Repositório e publicação
 
 - Repositório: https://github.com/Jhowzxcv/jovi-smartlens
-- Sprint 4: código publicado em `main` no commit `3ee22a8`; README do repositório atualizado em `e08f1be`.
+- Sprint 4: código e documentação publicados na branch `main`; consulte o histórico de commits do repositório.
 - Deploy Vercel: https://jovi-smartlens.vercel.app — produção READY. `/`, `/entrar`, `/ajuda`, `/app` e `/api/modos.json` responderam HTTP 200 sem autenticação.
 - `vercel.json` inclui fallback de navegação para rotas diretas; as rotas foram conferidas depois da implantação.
 

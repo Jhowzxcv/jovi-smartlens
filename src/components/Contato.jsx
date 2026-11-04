@@ -63,7 +63,7 @@ export default function Contato({ mensagens, aoEnviar, aoLimpar }) {
         <CabecalhoSecao
           rotulo="Contato"
           titulo="Fale com a equipe"
-          texto="Quer entender a proposta a fundo, sugerir um cenário que a gente não previu ou pedir a apresentação completa? Escreva aqui. O que você enviar fica salvo neste navegador para você reler depois."
+          texto="Tem uma dúvida ou sugestão? Deixe uma mensagem. Neste protótipo, ela fica salva no seu navegador."
         />
 
         <div className="contato">
@@ -131,7 +131,7 @@ export default function Contato({ mensagens, aoEnviar, aoLimpar }) {
               </BotaoAnimado>
               {enviado && (
                 <p className="formulario__estado" role="status">
-                  Mensagem enviada.
+                  Mensagem salva neste navegador.
                 </p>
               )}
             </div>
@@ -167,7 +167,7 @@ export default function Contato({ mensagens, aoEnviar, aoLimpar }) {
             <div className="canais__historico">
               <p className="rotulo">Suas mensagens ({mensagens.length})</p>
               {mensagens.length === 0 ? (
-                <p className="canais__vazio">Nada enviado ainda. O que você escrever aparece aqui.</p>
+                <p className="canais__vazio">Nenhuma mensagem salva.</p>
               ) : (
                 <>
                   <ul className="canais__mensagens">

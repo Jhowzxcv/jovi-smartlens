@@ -226,7 +226,7 @@ export const EQUIPE = [
   },
   {
     id: 'jhonathan',
-    nome: 'Jhonathan Dourado',
+    nome: 'Jhonathan dos Santos Dourado',
     rm: '569568',
     funcao: 'Full stack',
   },

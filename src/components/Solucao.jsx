@@ -11,8 +11,8 @@ export default function Solucao({ recursos, caminhoHoje, caminhoSmartLens }) {
       <div className="container">
         <CabecalhoSecao
           rotulo="A Solução"
-          titulo="O menu cobra o preço no pior momento: enquanto a cena existe"
-          texto="Quase todo mundo fotografa no automático porque o caminho até o modo certo é longo demais para o tempo que a cena dura. O SmartLens inverte a ordem: em vez de você procurar o recurso, o recurso aparece quando a leitura da cena pede."
+          titulo="Encontre o modo certo antes de perder a foto"
+          texto="Procurar o modo da câmera pode fazer você perder o momento. O SmartLens sugere um ajuste durante o enquadramento, e você decide se quer usar."
         />
 
         <div className="comparacao">

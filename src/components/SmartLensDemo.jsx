@@ -51,7 +51,7 @@ export default function SmartLensDemo({
     { id: 'modo', termo: 'Modo mais sugerido', valor: modoMaisUsado(capturas) },
     {
       id: 'tempo',
-      termo: 'Estimativa ilustrativa de tempo',
+      termo: 'Tempo estimado na simulação',
       valor: <NumeroAnimado valor={tempoEconomizado(capturas.length)} sufixo=" s" casasDecimais={1} />,
     },
   ]
@@ -62,7 +62,7 @@ export default function SmartLensDemo({
         <CabecalhoSecao
           rotulo="Protótipo"
           titulo="Leia uma cena e veja a sugestão aparecer"
-          texto="Prévia ilustrativa da Sprint 3: as cenas são alternadas e os parâmetros são simulados. Para testar o fluxo completo, abra a Central."
+          texto="Experimente os modos nesta prévia com cenas simuladas. Na Central, você pode informar os dados de cada cena."
         />
 
         <div className="demo">
@@ -127,7 +127,7 @@ export default function SmartLensDemo({
 
             {capturas.length === 0 ? (
               <p className="demo__vazio">
-                Nenhuma captura ainda. Faça a primeira leitura para começar a galeria.
+                Clique em Ler a cena para começar.
               </p>
             ) : (
               <ul className="capturas">

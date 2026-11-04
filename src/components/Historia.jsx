@@ -12,7 +12,7 @@ export default function Historia({ momentos }) {
           tema="escuro"
           rotulo="A história"
           titulo="A mesma cena, com e sem o SmartLens"
-          texto="É o roteiro da nossa campanha de minivídeos: a foto que Leo perdeu, a sugestão que chegou antes do menu e o resultado que ele imaginou desde o começo."
+          texto="Leo encontra um inseto na trilha. Enquanto procura o modo Macro, o inseto voa. Como seria com o SmartLens?"
         />
 
         <div className="momentos">

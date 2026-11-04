@@ -8,8 +8,8 @@ export default function PublicoAlvo({ personas }) {
       <div className="container">
         <CabecalhoSecao
           rotulo="Público-Alvo"
-          titulo="Quem quer o resultado do ajuste manual sem ter que aprender o ajuste"
-          texto="Jovens universitários, criadores de conteúdo e entusiastas de fotografia. Para eles a foto entra na conversa no mesmo dia: vira story, Reels e portfólio. Encurtar o caminho entre ver e registrar é a diferença entre publicar e perder o assunto."
+          titulo="Para quem usa a câmera no dia a dia"
+          texto="Do quadro da aula ao vídeo para as redes: estudantes e criadores de conteúdo precisam trocar de modo sem perder tempo nos menus."
         />
 
         <div className="grade-cards grade-cards--tres">
@@ -26,8 +26,7 @@ export default function PublicoAlvo({ personas }) {
         </div>
 
         <Revelar elemento="p" className="nota">
-          A sugestão sempre pode ser recusada com um toque: quem já sabe o que quer fotografar
-          nunca perde o controle da câmera para a inteligência dela.
+          Prefere ajustar por conta própria? Você pode dispensar a sugestão e continuar no manual.
         </Revelar>
       </div>
     </section>
